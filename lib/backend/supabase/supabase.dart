@@ -1,0 +1,28 @@
+import 'package:supabase_flutter/supabase_flutter.dart' hide Provider;
+
+export 'database/database.dart';
+
+String _kSupabaseUrl = 'https://rmjyfdmwnmaerthcoosq.supabase.co';
+String _kSupabaseAnonKey =
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJtanlmZG13bm1hZXJ0aGNvb3NxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MDk0ODgxNTMsImV4cCI6MjAyNTA2NDE1M30.qqErJJQlxHpwZWRHWLDouGWLHIaYn09R-EZdot8ZqDg';
+
+class SupaFlow {
+  SupaFlow._();
+
+  static SupaFlow? _instance;
+  static SupaFlow get instance => _instance ??= SupaFlow._();
+
+  final _supabase = Supabase.instance.client;
+  static SupabaseClient get client => instance._supabase;
+
+  static Future initialize() => Supabase.initialize(
+        url: _kSupabaseUrl,
+        headers: {
+          'X-Client-Info': 'flutterflow',
+        },
+        anonKey: _kSupabaseAnonKey,
+        debug: false,
+        authOptions:
+            FlutterAuthClientOptions(authFlowType: AuthFlowType.implicit),
+      );
+}
